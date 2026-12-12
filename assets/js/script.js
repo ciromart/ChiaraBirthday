@@ -1,6 +1,34 @@
 (function () {
   "use strict";
 
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ============ SCROLL PROGRESS BAR ============ */
+  function setupScrollProgress() {
+    const bar = document.getElementById("scrollProgress");
+    if (!bar) return;
+    let ticking = false;
+    function update() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      bar.style.width = pct + "%";
+      ticking = false;
+    }
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (!ticking) {
+          requestAnimationFrame(update);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
+    update();
+  }
+
   /* ============ STARFIELD ============ */
   function buildStars() {
     const container = document.getElementById("stars-bg");
@@ -30,6 +58,20 @@
     const totalLength = path.getTotalLength();
     path.style.strokeDasharray = totalLength;
     path.style.strokeDashoffset = totalLength;
+
+    if (prefersReducedMotion) {
+      // jump straight to the final, readable state instead of animating
+      path.style.strokeDashoffset = 0;
+      const end = path.getPointAtLength(totalLength);
+      const mapWrap = plane.closest(".map-wrap");
+      const scaleX = mapWrap.clientWidth / 600;
+      const scaleY = mapWrap.clientHeight / 300;
+      plane.style.opacity = "1";
+      plane.style.left = end.x * scaleX + "px";
+      plane.style.top = end.y * scaleY + "px";
+      plane.style.transform = "translate(-50%,-50%)";
+      return;
+    }
 
     const duration = 3400; // ms
     const delay = 400;
@@ -90,6 +132,12 @@
 
     skipBtn.addEventListener("click", hideIntro);
 
+    if (prefersReducedMotion) {
+      // don't force a multi-second animated intro on people who asked for less motion
+      setTimeout(hideIntro, 500);
+      return;
+    }
+
     // auto-dismiss once the flight + caption finish
     setTimeout(hideIntro, 5400);
   }
@@ -113,6 +161,7 @@
 
   /* ============ GIFT BOX + CONFETTI ============ */
   function spawnConfetti() {
+    if (prefersReducedMotion) return;
     const colors = ["#f3c969", "#ff8fb1", "#8ec9ff", "#ffe3a3", "#ffffff"];
     const piecesCount = window.innerWidth < 600 ? 60 : 110;
     for (let i = 0; i < piecesCount; i++) {
@@ -136,18 +185,30 @@
     const contents = document.getElementById("gift-contents");
     if (!wrap || !contents) return;
 
-    wrap.addEventListener("click", function () {
+    function openGift() {
       if (wrap.classList.contains("opened")) return;
       wrap.classList.add("opened");
+      wrap.setAttribute("aria-expanded", "true");
       contents.classList.add("show");
       spawnConfetti();
       setTimeout(spawnConfetti, 500);
       contents.querySelectorAll(".reveal, .section-title, .section-pretitle, .section-text").forEach((el) => {
         el.classList.add("in-view");
       });
-      setTimeout(() => {
-        contents.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 300);
+      setTimeout(
+        () => {
+          contents.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+        },
+        prefersReducedMotion ? 0 : 300
+      );
+    }
+
+    wrap.addEventListener("click", openGift);
+    wrap.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+        e.preventDefault();
+        openGift();
+      }
     });
   }
 
@@ -185,6 +246,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    setupScrollProgress();
     buildStars();
     animatePlane();
     setupIntroDismiss();

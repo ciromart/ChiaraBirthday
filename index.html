@@ -11,6 +11,8 @@
 </head>
 <body>
 
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
 <div id="stars-bg"></div>
 
 <!-- ============ INTRO FLIGHT SCENE ============ -->
@@ -53,23 +55,20 @@
 
   <!-- ============ HERO ============ -->
   <section id="hero">
-    <svg class="eiffel" viewBox="0 0 120 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M60 4 L70 70 H50 Z" stroke="#f3c969" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M38 95 L60 8 L82 95" stroke="#f3c969" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M26 140 L60 8 L94 140" stroke="#f3c969" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M12 176 L60 8 L108 176" stroke="#f3c969" stroke-width="2" stroke-linejoin="round"/>
-      <line x1="20" y1="150" x2="100" y2="150" stroke="#f3c969" stroke-width="2"/>
-      <line x1="31" y1="103" x2="89" y2="103" stroke="#f3c969" stroke-width="2"/>
-      <line x1="43" y1="72" x2="77" y2="72" stroke="#f3c969" stroke-width="2"/>
-      <line x1="6" y1="176" x2="114" y2="176" stroke="#f3c969" stroke-width="3" stroke-linecap="round"/>
-    </svg>
-    <p class="hero-pretitle">Per te, da Christian</p>
-    <h1 class="hero-title">Buon Compleanno<span class="script">Amore</span></h1>
-    <p class="hero-sub">Amore mio, oggi è il tuo giorno 🎉 Prima di tutto voglio dirti quanto ti amo e quanto
-      sono fortunato ad averti. Ma c'è anche un regalo che ti aspetta: continua a scendere per scoprirlo con me.</p>
-    <div class="scroll-cue">
-      <span>Scorri</span>
-      <svg width="16" height="24" viewBox="0 0 16 24" fill="none"><path d="M8 2V22M8 22L2 16M8 22L14 16" stroke="#8ec9ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="hero-bg" aria-hidden="true">
+      <img src="assets/images/couple-sunset.jpg" alt="" class="hero-bg-img">
+      <div class="hero-bg-overlay"></div>
+    </div>
+
+    <div class="hero-content">
+      <p class="hero-pretitle">Per te, da Christian</p>
+      <h1 class="hero-title">Buon Compleanno<span class="script">Amore</span></h1>
+      <p class="hero-sub">Amore mio, oggi è il tuo giorno 🎉 Prima di tutto voglio dirti quanto ti amo e quanto
+        sono fortunato ad averti. Ma c'è anche un regalo che ti aspetta: continua a scendere per scoprirlo con me.</p>
+      <div class="scroll-cue">
+        <span>Scorri</span>
+        <svg width="16" height="24" viewBox="0 0 16 24" fill="none"><path d="M8 2V22M8 22L2 16M8 22L14 16" stroke="#8ec9ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
     </div>
   </section>
 
@@ -93,8 +92,8 @@
     <h2 class="section-title reveal">Il tuo regalo ti aspetta</h2>
     <p class="section-text reveal">Tocca il pacchetto per scartarlo, amore.</p>
 
-    <div class="giftbox-wrap reveal" id="giftboxWrap">
-      <svg class="giftbox" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+    <div class="giftbox-wrap reveal" id="giftboxWrap" role="button" tabindex="0" aria-expanded="false" aria-label="Apri il regalo">
+      <svg class="giftbox" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <rect x="24" y="68" width="112" height="76" rx="6" fill="#ff8fb1"/>
         <rect x="24" y="68" width="112" height="22" fill="#ff6a99"/>
         <rect x="18" y="52" width="124" height="22" rx="5" fill="#f3c969"/>
@@ -167,6 +166,9 @@
 
   <!-- ============ FINAL MESSAGE ============ -->
   <section id="final">
+    <div class="final-bg" aria-hidden="true">
+      <img src="assets/images/couple-miami.jpg" alt="" class="final-bg-img" loading="lazy">
+    </div>
     <img src="assets/images/couple-sunset.jpg" alt="Voi due" class="final-photo reveal" loading="lazy">
     <p class="final-script reveal">Buon Compleanno, amore mio</p>
     <p class="final-text reveal">Volevo regalarti qualcosa che restasse, non solo un oggetto: un ricordo nuovo,
