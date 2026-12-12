@@ -190,6 +190,7 @@
       wrap.classList.add("opened");
       wrap.setAttribute("aria-expanded", "true");
       contents.classList.add("show");
+      document.querySelectorAll(".locked").forEach((el) => el.classList.remove("locked"));
       spawnConfetti();
       setTimeout(spawnConfetti, 500);
       contents.querySelectorAll(".reveal, .section-title, .section-pretitle, .section-text").forEach((el) => {

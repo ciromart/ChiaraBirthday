@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Buon Compleanno Amore 🎂✈️🇫🇷</title>
-<meta name="description" content="Un regalo di compleanno per te, amore: un weekend a Parigi e un giorno a Disneyland.">
+<meta name="description" content="Un regalo di compleanno speciale per te, amore. Apri per scoprirlo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
@@ -41,13 +41,13 @@
 
       <circle class="city-pulse paris" cx="202.5" cy="64.4" r="6"></circle>
       <circle class="city-dot" cx="202.5" cy="64.4" r="5"></circle>
-      <text class="city-label" x="202.5" y="98" text-anchor="middle">FRANCIA 🇫🇷</text>
+      <text class="city-label" x="202.5" y="98" text-anchor="middle">??? ✨</text>
     </svg>
     <img src="assets/images/plane-icon.svg" alt="" class="plane-icon" id="planeIcon">
   </div>
   <div class="intro-caption">
     <p>Decollo per una sorpresa</p>
-    <h2>Italia ✈ Francia</h2>
+    <h2>Italia ✈ ???</h2>
   </div>
 </div>
 
@@ -77,7 +77,8 @@
     <p class="section-pretitle reveal">I nostri ricordi</p>
     <h2 class="section-title reveal">Noi due, sempre in viaggio</h2>
     <p class="section-text reveal">Amore, tra tramonti, città nuove e mille risate, ogni viaggio con te è diventato
-      una pagina in più della nostra storia. Questo compleanno ne scriviamo una nuova, e questa volta la meta è Parigi.</p>
+      una pagina in più della nostra storia. Questo compleanno ne scriviamo una nuova, ma la meta resta un segreto...
+      finché non apri il regalo qui sotto 👇</p>
     <div class="gallery-grid">
       <figure class="reveal"><img src="assets/images/couple-sunset.jpg" alt="Un tramonto insieme" loading="lazy"></figure>
       <figure class="reveal"><img src="assets/images/couple-palms.jpg" alt="Una foto tra le palme" loading="lazy"></figure>
@@ -153,28 +154,42 @@
   </section>
 
   <!-- ============ COUNTDOWN ============ -->
-  <section id="countdown">
-    <p class="section-pretitle reveal">Manca pochissimo</p>
-    <h2 class="section-title reveal">Il conto alla rovescia per il nostro viaggio</h2>
-    <div class="countdown-grid reveal">
-      <div class="countdown-box"><div class="num" id="cd-days">00</div><div class="lbl">Giorni</div></div>
-      <div class="countdown-box"><div class="num" id="cd-hours">00</div><div class="lbl">Ore</div></div>
-      <div class="countdown-box"><div class="num" id="cd-mins">00</div><div class="lbl">Minuti</div></div>
-      <div class="countdown-box"><div class="num" id="cd-secs">00</div><div class="lbl">Secondi</div></div>
+  <section id="countdown" class="locked">
+    <div class="locked-content">
+      <p class="section-pretitle reveal">Manca pochissimo</p>
+      <h2 class="section-title reveal">Il conto alla rovescia per il nostro viaggio</h2>
+      <div class="countdown-grid reveal">
+        <div class="countdown-box"><div class="num" id="cd-days">00</div><div class="lbl">Giorni</div></div>
+        <div class="countdown-box"><div class="num" id="cd-hours">00</div><div class="lbl">Ore</div></div>
+        <div class="countdown-box"><div class="num" id="cd-mins">00</div><div class="lbl">Minuti</div></div>
+        <div class="countdown-box"><div class="num" id="cd-secs">00</div><div class="lbl">Secondi</div></div>
+      </div>
+    </div>
+    <div class="lock-overlay">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" stroke="#ffe3a3" stroke-width="1.6"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="#ffe3a3" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <p>Il conto alla rovescia resta nascosto finché non apri il tuo regalo</p>
+      <a href="#gift" class="lock-cta">↑ Torna al regalo</a>
     </div>
   </section>
 
   <!-- ============ FINAL MESSAGE ============ -->
-  <section id="final">
+  <section id="final" class="locked">
     <div class="final-bg" aria-hidden="true">
       <img src="assets/images/couple-miami.jpg" alt="" class="final-bg-img" loading="lazy">
     </div>
-    <img src="assets/images/couple-sunset.jpg" alt="Voi due" class="final-photo reveal" loading="lazy">
-    <p class="final-script reveal">Buon Compleanno, amore mio</p>
-    <p class="final-text reveal">Volevo regalarti qualcosa che restasse, non solo un oggetto: un ricordo nuovo,
-      tutto nostro, da aggiungere a quelli che abbiamo già. Parigi, le sue luci, e un giorno da bambini
-      mano nella mano a Disneyland. Non vedo l'ora di viverlo con te.</p>
-    <p class="final-sign reveal">Con tutto il cuore, Christian 💛</p>
+    <div class="locked-content">
+      <img src="assets/images/couple-sunset.jpg" alt="Voi due" class="final-photo reveal" loading="lazy">
+      <p class="final-script reveal">Buon Compleanno, amore mio</p>
+      <p class="final-text reveal">Volevo regalarti qualcosa che restasse, non solo un oggetto: un ricordo nuovo,
+        tutto nostro, da aggiungere a quelli che abbiamo già. Parigi, le sue luci, e un giorno da bambini
+        mano nella mano a Disneyland. Non vedo l'ora di viverlo con te.</p>
+      <p class="final-sign reveal">Con tutto il cuore, Christian 💛</p>
+    </div>
+    <div class="lock-overlay">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" stroke="#ffe3a3" stroke-width="1.6"/><path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="#ffe3a3" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <p>Il messaggio finale si sblocca dopo il regalo</p>
+      <a href="#gift" class="lock-cta">↑ Torna al regalo</a>
+    </div>
   </section>
 
 </main>
